@@ -1,0 +1,27 @@
+from contextlib import asynccontextmanager
+from fastapi import FastAPI
+
+from app.api.routes import router
+from app.core.config import get_settings
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    # Add managed HTTP clients, database pools and model lifecycle here as those
+    # components are introduced. Do not load a large embedding model at import time.
+    yield
+
+
+def create_app() -> FastAPI:
+    settings = get_settings()
+    application = FastAPI(
+        title=settings.app_name,
+        version="0.1.0",
+        description="Private PMIS candidate-to-internship recommendation service.",
+        lifespan=lifespan,
+    )
+    application.include_router(router, prefix=settings.api_prefix)
+    return application
+
+
+app = create_app()

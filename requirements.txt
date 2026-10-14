@@ -1,0 +1,13 @@
+
+fastapi
+uvicorn[standard]
+pydantic-settings
+httpx
+sqlalchemy
+psycopg[binary]
+alembic
+sentence-transformers
+pgvector
+numpy
+pytest
+pytest-asyncio
