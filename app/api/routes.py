@@ -37,9 +37,16 @@ def get_ranker(settings: Settings = Depends(get_settings)) -> HybridRanker:
         enabled=settings.semantic_enabled,
         model_name=settings.semantic_model_name,
     )
+    if not settings.semantic_enabled:
+        structured_weight = 1.0
+        semantic_weight = 0.0
+    else:
+        structured_weight = settings.structured_weight
+        semantic_weight = settings.semantic_weight
+
     return HybridRanker(
-        structured_weight=settings.structured_weight,
-        semantic_weight=settings.semantic_weight,
+        structured_weight=structured_weight,
+        semantic_weight=semantic_weight,
         semantic_scorer=semantic_scorer,
     )
 
@@ -61,6 +68,9 @@ def readiness(settings: Settings = Depends(get_settings)) -> dict[str, str]:
     return {"status": "ready", "environment": settings.app_env}
 
 
+import logging
+logger = logging.getLogger("uvicorn.error")
+
 @router.post(
     "/recommendations/rank",
     response_model=RankResponse,
@@ -78,11 +88,31 @@ def rank_recommendations(
             detail="Ranking weights must sum to 1.0",
         )
 
+    logger.info(
+        "RANK_REQUEST: candidate_id=%s skills=%s qualification=%s course=%s num_internships=%d",
+        request.candidate.candidate_id,
+        request.candidate.skills,
+        request.candidate.qualification,
+        request.candidate.course,
+        len(request.internships),
+    )
+
     ranked = ranker.rank(
         candidate=request.candidate,
         internships=request.internships,
         top_k=min(request.top_k, settings.max_recommendations),
     )
+
+    for item in ranked[:5]:
+        logger.info(
+            "RANK_RESULT: candidate=%s internship=%s structured=%.4f final=%.4f reasons=%s",
+            request.candidate.candidate_id,
+            item.internship_id,
+            item.structured_score,
+            item.final_score,
+            item.reasons,
+        )
+
     return RankResponse(
         candidate_id=request.candidate.candidate_id,
         recommendations=[

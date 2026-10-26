@@ -269,3 +269,43 @@ def test_course_any_does_not_penalize_a_candidate_with_unknown_course() -> None:
     assert result.structured_score == 0.0
     assert result.final_score == 0.0
     assert "COURSE_MATCH" not in result.reasons
+
+
+def test_skill_matching_avoids_dilution_on_verbose_internship_skills() -> None:
+    from app.recommendation.ranker import overlap_score
+
+    candidate = ["Python", "SQL", "Git"]
+    verbose_internship = [
+        "Python",
+        "SQL",
+        "Git",
+        "Docker",
+        "Kubernetes",
+        "Cloud Architecture",
+        "Microservices",
+        "Agile Methodology",
+    ]
+    # Matching 3 core skills out of 8 verbose skills/learning areas should be 1.0 (100%), not 3/8 (37.5%)
+    assert overlap_score(candidate, verbose_internship) == 1.0
+
+    # Matching 2 core skills should be 2/3 (~0.667), not diluted to 2/8 (25%)
+    assert round(overlap_score(["Python", "SQL"], verbose_internship), 4) == round(2 / 3, 4)
+
+
+def test_skill_matching_handles_comma_separated_and_numbered_items() -> None:
+    from app.recommendation.ranker import overlap_score
+
+    internship = ["1. Analytical Skills, 2. Communication Skills, 3. Technical Skills"]
+    candidate = ["Communication Skills"]
+
+    score = overlap_score(candidate, internship)
+    assert round(score, 4) == round(1 / 3, 4)
+
+
+def test_skill_matching_handles_unsplit_comma_string() -> None:
+    from app.recommendation.ranker import overlap_score
+
+    internship = ["Sales and Marketing, Channel Management, Marketing"]
+    candidate = ["Marketing"]
+
+    assert overlap_score(candidate, internship) > 0.0

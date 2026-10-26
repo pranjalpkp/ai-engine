@@ -9,3 +9,147 @@ INFO:     127.0.0.1:40196 - "POST /internal/v1/recommendations/generate/1303255?
 INFO:     127.0.0.1:40102 - "POST /internal/v1/recommendations/rank HTTP/1.1" 401 Unauthorized
 INFO:     127.0.0.1:51176 - "POST /internal/v1/recommendations/rank HTTP/1.1" 401 Unauthorized
 INFO:     127.0.0.1:47526 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57026 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39010 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35626 - "GET /internal/v1/health/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54172 - "POST /internal/v1/recommendations/rank HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:43886 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32904 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44714 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55308 - "GET /internal/v1/health/live HTTP/1.1" 200 OK
+/home/bisag_user/deployment-file/pmis-ai-recommendation-engine/.venv/lib/python3.10/site-packages/fastapi/telemetry/_api.py:244: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+  return function(**arguments)
+INFO:     127.0.0.1:39004 - "POST /internal/v1/recommendations/generate/1679256?top_k=50 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:50716 - "POST /internal/v1/recommendations/generate/1679256?top_k=50 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:40540 - "POST /internal/v1/recommendations/generate/1679256?top_k=50 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:43788 - "POST /internal/v1/recommendations/rank HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:53854 - "POST /internal/v1/recommendations/generate/1679256?top_k=50 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:39762 - "POST /internal/v1/recommendations/generate/1679256?top_k=50 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:37798 - "POST /internal/v1/recommendations/generate/1679256?top_k=50 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:33138 - "POST /internal/v1/recommendations/generate/1679256?top_k=50 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47178 - "POST /internal/v1/recommendations/generate/1679256?top_k=50 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47178 - "POST /internal/v1/recommendations/generate/1679256?top_k=50 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:49420 - "POST /internal/v1/recommendations/generate/1679256?top_k=50 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:49420 - "POST /internal/v1/recommendations/generate/1679256?top_k=50 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:60036 - "POST /internal/v1/recommendations/generate/1679256?top_k=50 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:60036 - "POST /internal/v1/recommendations/generate/1679256?top_k=50 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:60036 - "POST /internal/v1/recommendations/generate/1679256?top_k=50 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:33932 - "HEAD /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33932 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36366 - "GET /internal/v1/health/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50112 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37596 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41132 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40540 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50472 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53586 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52502 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44180 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44180 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44180 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40334 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40334 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44612 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44848 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51976 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55794 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57360 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56326 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56326 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56326 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56326 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56326 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56326 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56326 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46576 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46576 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59996 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51390 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49410 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43336 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43842 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50726 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60942 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44212 - "GET /internal/v1/health/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44212 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:37476 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41282 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35388 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55842 - "GET /internal/v1/health/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59814 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44816 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44818 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35712 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34902 - "HEAD /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41420 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33126 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37590 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56190 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32974 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57496 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41136 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32934 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46368 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45226 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47314 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36090 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34830 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33854 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50786 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50786 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50786 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50786 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44418 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42112 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36860 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36870 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59442 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60232 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60238 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48500 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42618 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40502 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48364 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43612 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [485593]
+nohup: ignoring input
+INFO:     Started server process [2451145]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:33014 - "GET /internal/v1/health/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58668 - "GET /internal/v1/health/ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33926 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56930 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+nohup: ignoring input
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2451145]
+INFO:     Started server process [2453018]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53774 - "GET /internal/v1/health/live HTTP/1.1" 200 OK
+INFO:     RANK_REQUEST: candidate_id=5612579 skills=['10th, 12th +, "1. Ability to speak local language 2. Good Interpersonal Skills 3. Interest in Sales, 4. Active listening , sales driven , Sales negotiation skills, Effective communication ."'] qualification=Course Completed course=B.Sc - Bachelor of Science num_internships=3
+INFO:     RANK_RESULT: candidate=5612579 internship=PMIS-2026-51425 structured=0.0000 final=0.0000 reasons=['ELIGIBILITY_NOT_VERIFIED']
+INFO:     RANK_RESULT: candidate=5612579 internship=PMIS-2026-63194 structured=0.0000 final=0.0000 reasons=['ELIGIBILITY_NOT_VERIFIED']
+INFO:     RANK_RESULT: candidate=5612579 internship=PMIS-2026-63250 structured=0.0000 final=0.0000 reasons=['ELIGIBILITY_NOT_VERIFIED']
+INFO:     127.0.0.1:44616 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44410 - "GET /internal/v1/health/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47870 - "GET /internal/v1/health/ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41020 - "POST /internal/v1/sync/candidate/1303255 HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:43658 - "POST /internal/v1/sync/internships?page_size=10&search= HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:34476 - "POST /internal/v1/recommendations/generate/1303255?top_k=10 HTTP/1.1" 200 OK
+INFO:     RANK_REQUEST: candidate_id=5612579 skills=['10th, 12th +, "1. Ability to speak local language 2. Good Interpersonal Skills 3. Interest in Sales, 4. Active listening , sales driven , Sales negotiation skills, Effective communication ."'] qualification=Course Completed course=B.Sc - Bachelor of Science num_internships=3
+INFO:     RANK_RESULT: candidate=5612579 internship=PMIS-2026-51425 structured=0.0000 final=0.0000 reasons=['ELIGIBILITY_NOT_VERIFIED']
+INFO:     RANK_RESULT: candidate=5612579 internship=PMIS-2026-63194 structured=0.0000 final=0.0000 reasons=['ELIGIBILITY_NOT_VERIFIED']
+INFO:     RANK_RESULT: candidate=5612579 internship=PMIS-2026-63250 structured=0.0000 final=0.0000 reasons=['ELIGIBILITY_NOT_VERIFIED']
+INFO:     127.0.0.1:58850 - "POST /internal/v1/recommendations/rank HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2453018]

@@ -11,11 +11,25 @@ TOKEN_RE = re.compile(r"[a-z0-9+#.]+", re.IGNORECASE)
 
 def normalize(value: str | None) -> str:
     text = " ".join((value or "").casefold().split())
-    return re.sub(r"\s+", "", text)
+    cleaned = re.sub(r"^[\s\"'\\`,;]+|[\s\"'\\`,;]+$", "", text)
+    return re.sub(r"\s+", "", cleaned)
 
 
 def token_set(values: Iterable[str]) -> set[str]:
-    return {normalize(value) for value in values if normalize(value)}
+    tokens = set()
+    for item in values:
+        if not item:
+            continue
+        text = str(item).strip().strip("\"'\\`")
+        if not text:
+            continue
+        chunks = re.split(r"(?:^|\s+)\d+\.\s*", text)
+        for chunk in chunks:
+            for part in chunk.split(","):
+                norm = normalize(part)
+                if norm:
+                    tokens.add(norm)
+    return tokens
 
 
 def overlap_score(candidate_values: Iterable[str], internship_values: Iterable[str]) -> float:
@@ -23,7 +37,15 @@ def overlap_score(candidate_values: Iterable[str], internship_values: Iterable[s
     required = token_set(internship_values)
     if not required:
         return 0.0
-    return len(candidate & required) / len(required)
+    matched = len(candidate & required)
+    if not matched:
+        return 0.0
+    # In PMIS, internship postings often combine core requirements, learning areas,
+    # and keywords into the skills list. An intern matching 3 core skills demonstrates
+    # strong role compatibility. Capping the required baseline avoids artificially
+    # diluting the candidate match score down to 20-30% due to verbose skill lists.
+    target_count = min(len(required), 3)
+    return min(1.0, matched / target_count)
 
 
 def location_priority(

@@ -1,0 +1,265 @@
+{
+  "info": {
+    "_postman_id": "7a67e5ef-1071-42c4-8bbb-c23ad0917231",
+    "name": "PMIS AI Internship Recommendation Engine",
+    "description": "Postman API collection for PMIS AI Internship Recommendation Engine service, covering health checks, hybrid candidate ranking, catalogue recommendations, and PMIS synchronization.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string",
+      "description": "Base URL of the recommendation engine service"
+    },
+    {
+      "key": "serviceToken",
+      "value": "ltv7Y1oA14CsA8ybK6jbtH6JKBmWD1B5g2-bJ8yeiDSUVYVSHpUuHIsp29amlCC3",
+      "type": "string",
+      "description": "Service-to-service Bearer authentication token"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{serviceToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Health & Diagnostics",
+      "item": [
+        {
+          "name": "Liveness Probe",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/internal/v1/health/live",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "health",
+                "live"
+              ]
+            },
+            "description": "Check whether the recommendation engine service process is alive."
+          },
+          "response": []
+        },
+        {
+          "name": "Readiness Probe",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/internal/v1/health/ready",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "health",
+                "ready"
+              ]
+            },
+            "description": "Check whether the database connection is healthy and the service is ready to handle traffic."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Recommendations & Ranking",
+      "item": [
+        {
+          "name": "Rank Candidates vs Internships (In-Memory)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"candidate\": {\n    \"candidate_id\": \"candidate-101\",\n    \"skills\": [\n      \"Python\",\n      \"Machine Learning\",\n      \"FastAPI\"\n    ],\n    \"qualification\": \"Graduation\",\n    \"course\": \"B.Tech Computer Science\",\n    \"specializations\": [\n      \"Artificial Intelligence\"\n    ],\n    \"fields\": [\n      \"Information Technology\"\n    ],\n    \"sectors\": [\n      \"Technology\"\n    ],\n    \"preferred_locations\": [\n      \"Patna\",\n      \"Delhi\"\n    ],\n    \"preferred_state\": \"Bihar\",\n    \"preferred_district\": \"Patna\",\n    \"semantic_text\": \"Software engineer experienced in Python, backend APIs, and ML models.\"\n  },\n  \"internships\": [\n    {\n      \"internship_id\": \"INTERN-001\",\n      \"title\": \"AI/ML Engineering Intern\",\n      \"skills\": [\n        \"Python\",\n        \"Machine Learning\"\n      ],\n      \"qualification\": \"Graduation\",\n      \"course\": \"B.Tech Computer Science\",\n      \"specializations\": [\n        \"Artificial Intelligence\"\n      ],\n      \"fields\": [\n        \"Information Technology\"\n      ],\n      \"sectors\": [\n        \"Technology\"\n      ],\n      \"locations\": [\n        \"Patna\"\n      ],\n      \"state\": \"Bihar\",\n      \"district\": \"Patna\",\n      \"camp_state\": \"Bihar\",\n      \"camp_district\": \"Patna\",\n      \"description\": \"Develop AI algorithms and backend APIs using FastAPI and PyTorch.\",\n      \"status\": \"Published\",\n      \"eligibility_status\": \"eligible\"\n    },\n    {\n      \"internship_id\": \"INTERN-002\",\n      \"title\": \"Frontend Web Developer\",\n      \"skills\": [\n        \"React\",\n        \"JavaScript\",\n        \"CSS\"\n      ],\n      \"qualification\": \"Graduation\",\n      \"course\": \"Computer Applications\",\n      \"specializations\": [\n        \"Web Development\"\n      ],\n      \"fields\": [\n        \"Information Technology\"\n      ],\n      \"sectors\": [\n        \"Technology\"\n      ],\n      \"locations\": [\n        \"Delhi\"\n      ],\n      \"state\": \"Delhi\",\n      \"district\": \"New Delhi\",\n      \"camp_state\": \"Delhi\",\n      \"camp_district\": \"New Delhi\",\n      \"description\": \"Build responsive user interfaces using React and modern CSS.\",\n      \"status\": \"Published\",\n      \"eligibility_status\": \"unknown\"\n    }\n  ],\n  \"top_k\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/internal/v1/recommendations/rank",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "recommendations",
+                "rank"
+              ]
+            },
+            "description": "Hybrid ranker computing structured and semantic scores for provided internships in-memory. Does not persist results to PostgreSQL."
+          },
+          "response": []
+        },
+        {
+          "name": "Rank and Persist to Database",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"candidate\": {\n    \"candidate_id\": \"1303255\",\n    \"skills\": [\n      \"Python\",\n      \"Django\",\n      \"SQL\"\n    ],\n    \"qualification\": \"Graduation\",\n    \"course\": \"B.Tech\",\n    \"specializations\": [\n      \"Computer Science\"\n    ],\n    \"fields\": [\n      \"Engineering\"\n    ],\n    \"sectors\": [\n      \"IT\"\n    ],\n    \"preferred_locations\": [\n      \"Patna\"\n    ],\n    \"preferred_state\": \"Bihar\",\n    \"preferred_district\": \"Patna\",\n    \"semantic_text\": \"Backend development and database design\"\n  },\n  \"internships\": [\n    {\n      \"internship_id\": \"INTERN-101\",\n      \"title\": \"Backend Python Developer\",\n      \"skills\": [\n        \"Python\",\n        \"SQL\"\n      ],\n      \"qualification\": \"Graduation\",\n      \"course\": \"B.Tech\",\n      \"specializations\": [\n        \"Computer Science\"\n      ],\n      \"fields\": [\n        \"Engineering\"\n      ],\n      \"sectors\": [\n        \"IT\"\n      ],\n      \"locations\": [\n        \"Patna\"\n      ],\n      \"state\": \"Bihar\",\n      \"district\": \"Patna\",\n      \"camp_state\": \"Bihar\",\n      \"camp_district\": \"Patna\",\n      \"description\": \"Develop backend microservices and databases.\",\n      \"status\": \"Published\",\n      \"eligibility_status\": \"eligible\"\n    }\n  ],\n  \"top_k\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/internal/v1/recommendations/rank-and-persist",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "recommendations",
+                "rank-and-persist"
+              ]
+            },
+            "description": "Ranks the supplied candidate against internships and saves recommendation snapshot and items to PostgreSQL."
+          },
+          "response": []
+        },
+        {
+          "name": "Generate Recommendations from DB Catalogue",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/internal/v1/recommendations/generate/:user_id?top_k=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "recommendations",
+                "generate",
+                ":user_id"
+              ],
+              "query": [
+                {
+                  "key": "top_k",
+                  "value": "20",
+                  "description": "Number of top recommendations to return (1 - 100)"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "user_id",
+                  "value": "1303255",
+                  "description": "Source Candidate ID (user_id)"
+                }
+              ]
+            },
+            "description": "Fetches the synced candidate from PostgreSQL, ranks against all active internships stored in catalogue, and persists the generated recommendations."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. PMIS Data Synchronization",
+      "item": [
+        {
+          "name": "Sync Candidate from PMIS",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/internal/v1/sync/candidate/:user_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "sync",
+                "candidate",
+                ":user_id"
+              ],
+              "variable": [
+                {
+                  "key": "user_id",
+                  "value": "1303255",
+                  "description": "PMIS Candidate / User ID"
+                }
+              ]
+            },
+            "description": "Fetches candidate details from upstream PMIS API (/recommendations/getCandidateInfo), maps fields, and upserts candidate profile into PostgreSQL."
+          },
+          "response": []
+        },
+        {
+          "name": "Sync Internships from PMIS",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/internal/v1/sync/internships?page_size=100&search=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "sync",
+                "internships"
+              ],
+              "query": [
+                {
+                  "key": "page_size",
+                  "value": "100",
+                  "description": "Page size per remote request (1 - 100)"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "description": "Optional search keyword filter"
+                }
+              ]
+            },
+            "description": "Paginates through upstream PMIS API (/recommendations/getInternshipDetails), maps fields, and upserts all active internships into local catalogue."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

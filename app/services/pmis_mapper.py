@@ -25,11 +25,11 @@ def _list(value: Any) -> list:
 
 
 def _normalize_candidate_skills(value: Any) -> list[str]:
-    """Split numbered skill entries while preserving multi-word names."""
+    """Split numbered and comma-separated skill entries while preserving clean names."""
     normalized = []
 
     for item in _list(value):
-        text = _text(item).strip().strip("\\\"' ")
+        text = _text(item).strip().strip("\\\"'` ")
         if not text:
             continue
 
@@ -38,9 +38,10 @@ def _normalize_candidate_skills(value: Any) -> list[str]:
         parts = re.split(r"(?:^|\s+)\d+\.\s*", text)
 
         for part in parts:
-            skill = part.strip().strip("\\\"' ")
-            if skill:
-                normalized.append(skill)
+            for subpart in part.split(","):
+                skill = re.sub(r"^[\s\"'\\`,;]+|[\s\"'\\`,;]+$", "", subpart)
+                if skill:
+                    normalized.append(skill)
 
     return list(dict.fromkeys(normalized))
 
@@ -157,18 +158,13 @@ def map_internship_response(
             "Internship status must be Published"
         )
 
-    skills = list(
-        dict.fromkeys(
-            str(item).strip()
-            for item in (
-                _list(data.get("prefered_skills"))
-                + _list(data.get("keywords"))
-                + _list(data.get("skills_acquired"))
-                + _list(data.get("expected_learning_areas"))
-            )
-            if str(item).strip()
-        )
+    raw_skills = (
+        _list(data.get("prefered_skills"))
+        + _list(data.get("keywords"))
+        + _list(data.get("skills_acquired"))
+        + _list(data.get("expected_learning_areas"))
     )
+    skills = _normalize_candidate_skills(raw_skills)
 
     eligibility = {
         "course": data.get("course"),
