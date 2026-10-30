@@ -9,7 +9,12 @@ from app.schemas.recommendations import (
     RankRequest,
     RankResponse,
     RecommendationItem,
+    CandidateRecommendationRequest,
+    CandidateRecommendationResponse,
+    AppliedCandidateRankingRequest,
+    AppliedCandidateRankingResponse,
 )
+from app.services.candidate_recommendation_service import CandidateRecommendationService
 
 from typing import Any
 
@@ -131,6 +136,46 @@ def rank_recommendations(
         ranking_version="hybrid-v0.1",
         semantic_enabled=settings.semantic_enabled,
     )
+
+
+@router.post(
+    "/recommendations/recommend-for-candidate",
+    response_model=CandidateRecommendationResponse,
+    tags=["recommendations"],
+    dependencies=[Depends(require_service_token)],
+)
+def recommend_for_candidate(
+    request: CandidateRecommendationRequest,
+    session: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+) -> CandidateRecommendationResponse:
+    """Recommend best matching internships directly from the AI Engine database."""
+    semantic_scorer = build_semantic_scorer(
+        enabled=settings.semantic_enabled,
+        model_name=settings.semantic_model_name,
+    )
+    service = CandidateRecommendationService(semantic_scorer=semantic_scorer)
+    return service.recommend(session=session, request=request)
+
+
+@router.post(
+    "/recommendations/rank-applied-candidates",
+    response_model=AppliedCandidateRankingResponse,
+    tags=["recommendations"],
+    dependencies=[Depends(require_service_token)],
+)
+def rank_applied_candidates(
+    request: AppliedCandidateRankingRequest,
+    settings: Settings = Depends(get_settings),
+) -> AppliedCandidateRankingResponse:
+    """Rank applied candidates for an individual internship with HR-defined factor weights (Sector Excluded)."""
+    semantic_scorer = build_semantic_scorer(
+        enabled=settings.semantic_enabled,
+        model_name=settings.semantic_model_name,
+    )
+    service = CandidateRecommendationService(semantic_scorer=semantic_scorer)
+    return service.rank_applied_candidates(request=request)
+
 
 @router.post(
     "/recommendations/rank-and-persist",

@@ -76,3 +76,122 @@ class RankResponse(BaseModel):
     recommendations: list[RecommendationItem]
     ranking_version: str
     semantic_enabled: bool
+
+
+class CandidateProfilePayload(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    candidate_id: str = "guest_user"
+    course: str | None = None
+    course_id: int | None = None
+    specialization: str | None = None
+    specialization_id: int | None = None
+    specializations: list[str] = Field(default_factory=list)
+    qualification: str | None = None
+    education_id: int | None = None
+    skills: list[str] = Field(default_factory=list)
+    skill_ids: list[int] = Field(default_factory=list)
+    fields: list[str] = Field(default_factory=list)
+    sectors: list[str] = Field(default_factory=list)
+    current_state: str | None = None
+    current_state_id: int | None = None
+    current_district: str | None = None
+    current_district_id: int | None = None
+    city: str | None = None
+    current_pincode: str | None = None
+    latitude: float | None = None
+    longitude: float | None = None
+    semantic_text: str = ""
+
+
+class CandidateRecommendationRequest(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    candidate: CandidateProfilePayload
+    active_factors: list[str] = Field(
+        default_factory=lambda: [
+            "STREAM_COURSE",
+            "FIELD_DOMAIN",
+            "SKILLS_COMPETENCY",
+            "EDUCATION_LEVEL",
+            "SMART_AI_PROFILE",
+            "LOCATION_PROXIMITY",
+        ]
+    )
+    filters: dict = Field(default_factory=dict)
+    pagination: dict = Field(default_factory=lambda: {"page": 0, "size": 12})
+
+
+class CandidateRecommendationResponse(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    content: list[dict]
+    totalElements: int
+    totalPages: int
+    page: int
+    size: int
+    aiEnabled: bool = True
+    activeFactors: list[str] = Field(default_factory=list)
+
+
+class InternshipProfilePayload(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    internship_id: str | int = ""
+    title: str = ""
+    skills: list[str] = Field(default_factory=list)
+    skill_ids: list[int] = Field(default_factory=list)
+    qualification: str | None = None
+    education_id: int | None = None
+    course: str | None = None
+    course_id: int | None = None
+    specialization: str | None = None
+    specialization_id: int | None = None
+    specializations: list[str] = Field(default_factory=list)
+    field: str | None = None
+    field_id: int | None = None
+    fields: list[str] = Field(default_factory=list)
+    state: str | None = None
+    state_id: int | None = None
+    district: str | None = None
+    district_id: int | None = None
+    city: str | None = None
+    pincode: str | None = None
+    latitude: float | None = None
+    longitude: float | None = None
+    description: str = ""
+    mode_of_internship: str | None = None
+
+
+class AppliedCandidateRankingRequest(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    internship: InternshipProfilePayload
+    candidates: list[CandidateProfilePayload] = Field(default_factory=list)
+    weights: dict[str, float] | None = None
+    active_factors: list[str] = Field(
+        default_factory=lambda: [
+            "STREAM_COURSE",
+            "FIELD_DOMAIN",
+            "SKILLS_COMPETENCY",
+            "EDUCATION_LEVEL",
+            "SMART_AI_PROFILE",
+            "LOCATION_PROXIMITY",
+        ]
+    )
+    filters: dict = Field(default_factory=dict)
+    pagination: dict = Field(default_factory=lambda: {"page": 0, "size": 10})
+
+
+class AppliedCandidateRankingResponse(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    content: list[dict]
+    totalElements: int
+    totalPages: int
+    page: int
+    size: int
+    aiEnabled: bool = True
+    activeFactors: list[str] = Field(default_factory=list)
+    weightsUsed: dict[str, float] = Field(default_factory=dict)
+

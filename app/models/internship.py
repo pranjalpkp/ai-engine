@@ -5,6 +5,7 @@ from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     Boolean,
     DateTime,
+    Float,
     Index,
     Integer,
     String,
@@ -45,6 +46,38 @@ class Internship(Base):
         JSONB, nullable=False, default=dict
     )
 
+    # Replicated matching & display attributes
+    course_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
+    course: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    specialization_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    specialization: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    education_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    qualification: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    field_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
+    field: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    sector_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
+    sector: Mapped[str | None] = mapped_column(String(255), nullable=True)
+
+    state_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
+    state_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    district_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
+    district_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    city: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    latitude: Mapped[float | None] = mapped_column(Float, nullable=True)
+    longitude: Mapped[float | None] = mapped_column(Float, nullable=True)
+
+    company_photo: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    mode_of_internship: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    internship_type: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    duration_of_internship: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    no_of_vacancies: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    stipend_total: Mapped[float | None] = mapped_column(Float, nullable=True)
+    prefered_skill_ids: Mapped[list | None] = mapped_column(JSONB, nullable=True, default=list)
+    perks: Mapped[dict | None] = mapped_column(JSONB, nullable=True, default=dict)
+    phase: Mapped[int | None] = mapped_column(Integer, nullable=True, default=1)
+    status: Mapped[str | None] = mapped_column(String(50), nullable=True, default="Published")
+    application_end_date: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     embedding: Mapped[list[float] | None] = mapped_column(
         Vector(384), nullable=True
@@ -78,4 +111,6 @@ class Internship(Base):
     __table_args__ = (
         Index("ix_internship_catalog_is_active", "is_active"),
         Index("ix_internship_catalog_source_updated_at", "source_updated_at"),
+        Index("ix_internship_catalog_status_phase", "status", "phase", "is_active"),
     )
+

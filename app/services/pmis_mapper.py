@@ -210,13 +210,73 @@ def map_internship_response(
         "skills_acquired": data.get("skills_acquired"),
     })
 
+    # Perks & Financials
+    perks = {
+        "accommodationSupport": data.get("accommodation_support") or data.get("accommodationSupport"),
+        "transportationSupport": data.get("transportation_support") or data.get("transportationSupport"),
+        "mealBenefits": data.get("meal_benefits") or data.get("mealBenefits"),
+        "addlInsuranceCoverage": data.get("addl_insurance_coverage") or data.get("addlInsuranceCoverage"),
+        "accommodationAllowanceAmount": data.get("accommodation_allowance_amount") or data.get("accommodationAllowanceAmount") or 0,
+        "transportationAllowanceAmount": data.get("transportation_allowance_amount") or data.get("transportationAllowanceAmount") or 0,
+        "addlFinancialAssistanceAmount": data.get("addl_financial_assistance_amount") or data.get("addlFinancialAssistanceAmount") or 0,
+    }
+
+    def _safe_float(v):
+        try:
+            return float(v) if v is not None else None
+        except Exception:
+            return None
+
+    def _safe_int(v):
+        try:
+            return int(v) if v is not None else None
+        except Exception:
+            return None
+
+    base_stipend = 9000.0
+    stipend_total = base_stipend + float(perks.get("accommodationAllowanceAmount") or 0) + float(perks.get("transportationAllowanceAmount") or 0) + float(perks.get("addlFinancialAssistanceAmount") or 0)
+
+    prefered_skill_ids = data.get("prefered_skill_id") or data.get("skill_ids") or []
+    if isinstance(prefered_skill_ids, (str, int)):
+        prefered_skill_ids = [_safe_int(prefered_skill_ids)]
+    elif isinstance(prefered_skill_ids, list):
+        prefered_skill_ids = [_safe_int(x) for x in prefered_skill_ids if _safe_int(x) is not None]
+
     return {
         "source_internship_id": str(source_id),
         "title": title,
-        "organization_name": data.get("company_name"),
+        "organization_name": data.get("company_name") or data.get("name"),
         "eligibility_data": eligibility,
         "skills_data": skills,
         "location_data": location,
         "description": description or None,
         "is_active": True,
+        # Replicated fields:
+        "course_id": _safe_int(data.get("course_id")),
+        "course": _text(data.get("course")),
+        "specialization_id": _safe_int(data.get("specialization_id")),
+        "specialization": _text(data.get("specialization")),
+        "education_id": _safe_int(data.get("education_id")),
+        "qualification": _text(data.get("qualification")),
+        "field_id": _safe_int(data.get("field_id")),
+        "field": _text(data.get("field")),
+        "sector_id": _safe_int(data.get("sector_id")),
+        "sector": _text(data.get("sector")),
+        "state_id": _safe_int(data.get("state_id")),
+        "state_name": _text(data.get("state_name") or data.get("state")),
+        "district_id": _safe_int(data.get("district_id")),
+        "district_name": _text(data.get("districtname") or data.get("district")),
+        "city": _text(data.get("city") or data.get("location")),
+        "latitude": _safe_float(data.get("latitude")),
+        "longitude": _safe_float(data.get("longitude")),
+        "company_photo": _text(data.get("company_photo")),
+        "mode_of_internship": _text(data.get("mode_of_internship")),
+        "internship_type": _text(data.get("internship_type")),
+        "duration_of_internship": _safe_int(data.get("duration_of_internship")),
+        "no_of_vacancies": _safe_int(data.get("no_of_vacancies")),
+        "stipend_total": stipend_total,
+        "prefered_skill_ids": prefered_skill_ids,
+        "perks": perks,
+        "phase": _safe_int(data.get("phase")) or 1,
+        "status": _text(data.get("status")) or "Published",
     }

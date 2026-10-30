@@ -4,11 +4,15 @@ from fastapi import FastAPI
 from app.api.routes import router
 from app.core.config import get_settings
 
+from app.db.session import ensure_internship_columns
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     # Add managed HTTP clients, database pools and model lifecycle here as those
     # components are introduced. Do not load a large embedding model at import time.
+
+    # Ensure all replicated schema columns exist automatically
+    ensure_internship_columns()
     yield
 
 
