@@ -22,6 +22,7 @@ def create_app() -> FastAPI:
         title=settings.app_name,
         version="0.1.0",
         description="Private PMIS candidate-to-internship recommendation service.",
+        root_path=settings.root_path,
         lifespan=lifespan,
     )
     application.include_router(router, prefix=settings.api_prefix)

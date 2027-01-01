@@ -1,5 +1,5 @@
 from functools import lru_cache
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -15,7 +15,21 @@ class Settings(BaseSettings):
     app_env: str = "local"
     log_level: str = "INFO"
     api_prefix: str = "/internal/v1"
+    root_path: str = "/ai-engine"
     service_token: str = ""
+
+    @field_validator("root_path", mode="before")
+    @classmethod
+    def normalize_root_path(cls, value: str | None) -> str:
+        """Normalize ASGI root_path so empty/root values become '' and prefixes start with '/' without trailing '/'."""
+        if not value:
+            return ""
+        cleaned = value.strip().rstrip("/")
+        if not cleaned:
+            return ""
+        if not cleaned.startswith("/"):
+            cleaned = f"/{cleaned}"
+        return cleaned
 
     pmis_base_url: str = ""
     pmis_bearer_token: str = ""
